@@ -200,8 +200,8 @@ const Hero = () => {
                 <div className="bg-background rounded-[2.2rem] p-3 sm:p-4">
                   <img
                     src={profilePicture}
-                    width={960}
-                    height={1280}
+                    width={1199}
+                    height={1312}
                     alt="Vinay Kumbar - Software Engineer and Full Stack Developer"
                     className="rounded-[2rem] w-full h-auto object-cover"
                   />

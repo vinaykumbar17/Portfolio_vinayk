@@ -53,7 +53,7 @@ const Contact = () => {
     setIsSending(true);
 
     try {
-      await emailjs.send(
+      const response = await emailjs.send(
         "service_i0564xy",
         "template_87lmx7o",
         {
@@ -71,6 +71,10 @@ const Contact = () => {
         },
         "IEFPbotDEhKuP_ojk"
       );
+
+      if (response.status < 200 || response.status >= 300) {
+        throw new Error(`EmailJS returned HTTP ${response.status}`);
+      }
 
       toast({
         title: "Message Sent Successfully!",
