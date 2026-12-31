@@ -60,7 +60,7 @@ const Education = () => {
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
-        <div className="text-center mb-14 sm:mb-16 animate-fade-in">
+        <div className="text-center mb-9 sm:mb-16 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 backdrop-blur-sm rounded-full text-primary text-xs sm:text-sm font-medium mb-4">
             <GraduationCap className="w-4 h-4" />
             <span>Educational Background</span>
@@ -68,7 +68,7 @@ const Education = () => {
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6">
             Academic{" "}
-            <span className="gradient-primary bg-clip-text">
+            <span className="bg-[image:var(--gradient-primary)] bg-clip-text text-transparent">
               Journey
             </span>
           </h2>
@@ -80,12 +80,12 @@ const Education = () => {
         <div className="max-w-4xl mx-auto relative">
 
           {/* Timeline Line */}
-          <div className="absolute left-6 -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-accent rounded-full shadow-glow"></div>
+          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-accent rounded-full shadow-glow"></div>
 
           {education.map((edu, index) => (
             <div
               key={index}
-              className="relative mb-16 last:mb-0 animate-slide-up"
+              className="relative mb-10 lg:mb-16 last:mb-0 animate-slide-up"
               style={{
                 animationDelay: `${index * 0.2}s`,
               }}
@@ -95,14 +95,13 @@ const Education = () => {
                 target={edu.link ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 className={`
-                  block group bg-card/50 backdrop-blur-sm rounded-3xl
-                  p-6 sm:p-8 shadow-soft transition-smooth
+                  block group bg-card lg:bg-card/50 backdrop-blur-sm rounded-3xl
+                  p-5 sm:p-8 shadow-soft transition-smooth
                   border border-border/50
                   hover:shadow-glow hover:-translate-y-1
 
-                  relative ml-12 pl-4 pr-4 max-w-full
-
-                  sm:ml-16
+                  relative max-w-full
+                  ${index % 2 === 0 ? "text-right" : ""}
 
                   ${edu.link ? "cursor-pointer" : "cursor-default"}
                 `}
@@ -110,8 +109,8 @@ const Education = () => {
                 {/* Timeline Dot */}
                 <div
                   className={`
-                    absolute -left-6 sm:-left-10 top-10
-                    w-6 h-6 rounded-full
+                    absolute left-1/2 -top-2 lg:top-10
+                    w-4 h-4 lg:w-6 lg:h-6 rounded-full
                     bg-gradient-to-br ${colorMap[edu.color]}
                     transform -translate-x-1/2
                     ring-4 ring-background shadow-glow
@@ -125,12 +124,14 @@ const Education = () => {
                 <div
                   className={`
                     flex flex-col sm:flex-row items-start gap-6
+                    ${index % 2 === 0 ? "sm:flex-row-reverse" : ""}
                   `}
                 >
                   {/* Icon */}
                   <div
                     className={`
-                      relative w-14 h-14 sm:w-16 sm:h-16
+                      absolute top-4 sm:relative sm:top-auto sm:inset-x-auto w-10 h-10 sm:w-16 sm:h-16
+                      ${index % 2 === 0 ? "left-5" : "right-5"}
                       flex-shrink-0 rounded-2xl
                       flex items-center justify-center
                       shadow-soft group-hover:scale-110
@@ -139,7 +140,7 @@ const Education = () => {
                     `}
                   >
                     <GraduationCap
-                      className="text-white"
+                      className="text-white w-5 h-5 sm:w-7 sm:h-7"
                       size={28}
                     />
 
@@ -147,27 +148,27 @@ const Education = () => {
                   </div>
 
                   {/* Text */}
-                  <div className="flex-1 min-w-0 space-y-3">
+                  <div className="w-full sm:flex-1 min-w-0 space-y-2 sm:space-y-3">
 
                     {/* Completion Status */}
                     <div
-                      className={`inline-block px-3 py-1 rounded-full text-xs font-semibold bg-${edu.color}/10 text-${edu.color}`}
+                      className={`inline-block mb-3 sm:mb-0 px-3 py-1 rounded-full text-xs font-semibold bg-${edu.color}/10 text-${edu.color}`}
                     >
                       Completed
                     </div>
 
                     {/* Degree */}
-                    <h3 className="text-lg sm:text-xl font-bold group-hover:text-primary transition-smooth">
+                    <h3 className="text-base sm:text-xl font-bold group-hover:text-primary transition-smooth">
                       {edu.degree}
                     </h3>
 
                     {/* Institution */}
-                    <p className="text-muted-foreground font-medium">
+                    <p className="text-muted-foreground text-sm sm:text-base font-medium">
                       {edu.institution}
                     </p>
 
                     {/* Academic Details */}
-                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-4 text-xs sm:text-sm">
 
                       <span className="flex items-center gap-2 text-muted-foreground">
                         <Calendar
@@ -199,10 +200,10 @@ const Education = () => {
                     absolute -bottom-2
                     ${
                       index % 2 === 0
-                        ? "sm:-left-2"
-                        : "sm:-right-2"
+                        ? "left-0"
+                        : "right-0"
                     }
-                    -right-2 w-14 sm:w-20 h-14 sm:h-20
+                    pointer-events-none w-14 sm:w-20 h-14 sm:h-20
                     bg-${edu.color}/10 rounded-full blur-xl
                     group-hover:bg-${edu.color}/20
                     transition-smooth
